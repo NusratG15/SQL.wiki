@@ -31,7 +31,7 @@ DROP DATABASE databasename;
 Example
 DROP DATABASE testDB;
 
-3. SQL BACKUP DATABASE for SQL Server
+3. **SQL BACKUP DATABASE for SQL Server**
 The BACKUP DATABASE statement is used in SQL Server to create a full back up of an existing SQL database.
 
 Syntax
@@ -53,4 +53,639 @@ Example
 BACKUP DATABASE testDB
 TO DISK = 'D:\backups\testDB.bak';
 
-4. 
+4. **SQL CREATE TABLE Statement**
+The CREATE TABLE statement is used to create a new table in a database.
+
+Syntax
+CREATE TABLE table_name (
+    column1 datatype,
+    column2 datatype,
+    column3 datatype,
+   ....
+);
+The column parameters specify the names of the columns of the table.
+
+The datatype parameter specifies the type of data the column can hold (e.g. varchar, integer, date, etc.).
+
+SQL CREATE TABLE Example
+The following example creates a table called "Persons" that contains five columns: PersonID, LastName, FirstName, Address, and City:
+
+Example[Get your own SQL Server](https://www.w3schools.com/spaces/)
+CREATE TABLE Persons (
+    PersonID int,
+    LastName varchar(255),
+    FirstName varchar(255),
+    Address varchar(255),
+    City varchar(255)
+);
+The PersonID column is of type int and will hold an integer.
+
+The LastName, FirstName, Address, and City columns are of type varchar and will hold characters, and the maximum length for these fields is 255 characters.
+
+The empty "Persons" table will now look like this:
+PersonID	LastName	FirstName	Address	City
+
+5. **SQL DROP TABLE Statement**
+The DROP TABLE statement is used to drop an existing table in a database.
+
+Syntax
+DROP TABLE table_name;
+
+SQL DROP TABLE Example
+The following SQL statement drops the existing table "Shippers":
+DROP TABLE Shippers;
+
+**SQL TRUNCATE TABLE:**: The TRUNCATE TABLE statement is used to delete the data inside a table, but not the table itself.
+Syntax
+TRUNCATE TABLE table_name;
+
+6. **SQL ALTER TABLE Statement:**
+The ALTER TABLE statement is used to add, delete, or modify columns in an existing table.
+The ALTER TABLE statement is also used to add and drop various constraints on an existing table.
+
+ALTER TABLE - ADD Column
+To add a column in a table, use the following syntax:
+
+ALTER TABLE table_name
+ADD column_name datatype;
+
+The following SQL adds an "Email" column to the "Customers" table:
+
+ALTER TABLE Customers
+ADD Email varchar(255);
+
+ALTER TABLE - DROP COLUMN
+To delete a column in a table, use the following syntax (notice that some database systems don't allow deleting a column):
+
+ALTER TABLE table_name
+DROP COLUMN column_name;
+The following SQL deletes the "Email" column from the "Customers" table:
+
+Example
+ALTER TABLE Customers
+DROP COLUMN Email;
+
+ALTER TABLE - RENAME COLUMN
+To rename a column in a table, use the following syntax:
+
+ALTER TABLE table_name
+RENAME COLUMN old_name to new_name;
+ALTER TABLE - ALTER/MODIFY DATATYPE
+To change the data type of a column in a table, use the following syntax:
+
+SQL Server / MS Access:
+
+ALTER TABLE table_name
+ALTER COLUMN column_name datatype;
+My SQL / Oracle (prior version 10G):
+
+ALTER TABLE table_name
+MODIFY COLUMN column_name datatype;
+Oracle 10G and later:
+
+ALTER TABLE table_name
+MODIFY column_name datatype;
+
+SQL ALTER TABLE Example
+Look at the "Persons" table:
+
+ID	LastName	FirstName	Address	City
+1	Hansen	Ola	Timoteivn 10	Sandnes
+2	Svendson	Tove	Borgvn 23	Sandnes
+3	Pettersen	Kari	Storgt 20	Stavanger
+Now we want to add a column named "DateOfBirth" in the "Persons" table.
+
+ALTER TABLE Persons
+ADD DateOfBirth date;
+
+
+The "Persons" table will now look like this:
+
+ID	LastName	FirstName	Address	City	DateOfBirth
+1	Hansen	Ola	Timoteivn 10	Sandnes	 
+2	Svendson	Tove	Borgvn 23	Sandnes	 
+3	Pettersen	Kari	Storgt 20	Stavanger	 
+
+Change Data Type Example
+Now we want to change the data type of the column named "DateOfBirth" in the "Persons" table.
+
+We use the following SQL statement:
+
+ALTER TABLE Persons
+ALTER COLUMN DateOfBirth year;
+
+
+DROP COLUMN Example
+Next, we want to delete the column named "DateOfBirth" in the "Persons" table.
+
+We use the following SQL statement:
+
+ALTER TABLE Persons
+DROP COLUMN DateOfBirth;
+The "Persons" table will now look like this:
+
+ID	LastName	FirstName	Address	City
+1	Hansen	Ola	Timoteivn 10	Sandnes
+2	Svendson	Tove	Borgvn 23	Sandnes
+3	Pettersen	Kari	Storgt 20	Stavanger
+
+7. **SQL Constraints**
+SQL constraints are used to specify rules for data in a table.
+SQL Create Constraints
+Constraints can be specified when the table is created with the CREATE TABLE statement, or after the table is created with the ALTER TABLE statement.
+
+Syntax
+CREATE TABLE table_name (
+    column1 datatype constraint,
+    column2 datatype constraint,
+    column3 datatype constraint,
+    ....
+);
+SQL Constraints
+SQL constraints are used to specify rules for the data in a table.
+
+Constraints are used to limit the type of data that can go into a table. This ensures the accuracy and reliability of the data in the table. If there is any violation between the constraint and the data action, the action is aborted.
+
+Constraints can be column level or table level. Column level constraints apply to a column, and table level constraints apply to the whole table.
+
+The following constraints are commonly used in SQL:
+[NOT NULL] - Ensures that a column cannot have a NULL value
+[UNIQUE] - Ensures that all values in a column are different
+[PRIMARY KEY] - A combination of a NOT NULL and UNIQUE. Uniquely identifies each row in a table
+[FOREIGN KEY] - Prevents actions that would destroy links between tables
+[CHECK] - Ensures that the values in a column satisfies a specific condition
+[DEFAULT] - Sets a default value for a column if no value is specified
+[CREATE INDEX] - Used to create and retrieve data from the database very quickly
+
+8. **SQL NOT NULL Constraint**
+By default, a column can hold NULL values.
+
+The NOT NULL constraint enforces a column to NOT accept NULL values.
+This enforces a field to always contain a value, which means that you cannot insert a new record, or update a record without adding a value to this field.
+
+SQL NOT NULL on CREATE TABLE
+The following SQL ensures that the "ID", "LastName", and "FirstName" columns will NOT accept NULL values when the "Persons" table is created:
+
+Example[Get your own SQL Server](https://www.w3schools.com/spaces/)
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255) NOT NULL,
+    Age int
+);
+SQL NOT NULL on ALTER TABLE
+To create a NOT NULL constraint on the "Age" column when the "Persons" table is already created, use the following SQL:
+
+SQL Server / MS Access:
+
+ALTER TABLE Persons
+ALTER COLUMN Age int NOT NULL;
+My SQL / Oracle (prior version 10G):
+
+ALTER TABLE Persons
+MODIFY COLUMN Age int NOT NULL;
+Oracle 10G and later:
+
+ALTER TABLE Persons
+MODIFY Age int NOT NULL;
+
+9. **SQL UNIQUE Constraint**
+The UNIQUE constraint ensures that all values in a column are different.
+
+Both the UNIQUE and PRIMARY KEY constraints provide a guarantee for uniqueness for a column or set of columns.
+
+A PRIMARY KEY constraint automatically has a UNIQUE constraint.
+
+However, you can have many UNIQUE constraints per table, but only one PRIMARY KEY constraint per table.
+
+SQL UNIQUE Constraint on CREATE TABLE
+The following SQL creates a UNIQUE constraint on the "ID" column when the "Persons" table is created:
+
+SQL Server / Oracle / MS Access:
+
+CREATE TABLE Persons (
+    ID int NOT NULL UNIQUE,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int
+);
+MySQL:
+
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    UNIQUE (ID)
+);
+To name a UNIQUE constraint, and to define a UNIQUE constraint on multiple columns, use the following SQL syntax:
+
+MySQL / SQL Server / Oracle / MS Access:
+
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    CONSTRAINT UC_Person UNIQUE (ID,LastName)
+);
+
+SQL UNIQUE Constraint on ALTER TABLE
+To create a UNIQUE constraint on the "ID" column when the table is already created, use the following SQL:
+
+MySQL / SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+ADD UNIQUE (ID);
+To name a UNIQUE constraint, and to define a UNIQUE constraint on multiple columns, use the following SQL syntax:
+
+MySQL / SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+ADD CONSTRAINT UC_Person UNIQUE (ID,LastName);
+DROP a UNIQUE Constraint
+To drop a UNIQUE constraint, use the following SQL:
+
+MySQL:
+ALTER TABLE Persons
+DROP INDEX UC_Person;
+
+SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+DROP CONSTRAINT UC_Person;
+
+10.**SQL PRIMARY KEY Constraint**
+The PRIMARY KEY constraint uniquely identifies each record in a table.
+
+Primary keys must contain UNIQUE values, and cannot contain NULL values.
+
+A table can have only ONE primary key; and in the table, this primary key can consist of single or multiple columns (fields).
+
+SQL PRIMARY KEY on CREATE TABLE
+The following SQL creates a PRIMARY KEY on the "ID" column when the "Persons" table is created:
+
+MySQL:
+
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    PRIMARY KEY (ID)
+);
+SQL Server / Oracle / MS Access:
+
+CREATE TABLE Persons (
+    ID int NOT NULL PRIMARY KEY,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int
+);
+To allow naming of a PRIMARY KEY constraint, and for defining a PRIMARY KEY constraint on multiple columns, use the following SQL syntax:
+
+MySQL / SQL Server / Oracle / MS Access:
+
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    CONSTRAINT PK_Person PRIMARY KEY (ID,LastName)
+);
+
+SQL PRIMARY KEY on ALTER TABLE
+To create a PRIMARY KEY constraint on the "ID" column when the table is already created, use the following SQL:
+
+MySQL / SQL Server / Oracle / MS Access:
+
+ALTER TABLE Persons
+ADD PRIMARY KEY (ID);
+To allow naming of a PRIMARY KEY constraint, and for defining a PRIMARY KEY constraint on multiple columns, use the following SQL syntax:
+
+MySQL / SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+ADD CONSTRAINT PK_Person PRIMARY KEY (ID,LastName);
+
+
+DROP a PRIMARY KEY Constraint
+To drop a PRIMARY KEY constraint, use the following SQL:
+
+MySQL:
+ALTER TABLE Persons
+DROP PRIMARY KEY;
+
+SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+DROP CONSTRAINT PK_Person;
+
+11.**SQL FOREIGN KEY Constraint**
+The FOREIGN KEY constraint is used to prevent actions that would destroy links between tables.
+
+A FOREIGN KEY is a field (or collection of fields) in one table, that refers to the [PRIMARY KEY](https://www.w3schools.com/sql/sql_primarykey.asp) in another table.
+
+The table with the foreign key is called the child table, and the table with the primary key is called the referenced or parent table.
+
+Look at the following two tables:
+
+Persons Table
+PersonID	LastName	FirstName	Age
+1	Hansen	Ola	30
+2	Svendson	Tove	23
+3	Pettersen	Kari	20
+Orders Table
+OrderID	OrderNumber	PersonID
+1	77895	3
+2	44678	3
+3	22456	2
+4	24562	1
+Notice that the "PersonID" column in the "Orders" table points to the "PersonID" column in the "Persons" table.
+
+The "PersonID" column in the "Persons" table is the PRIMARY KEY in the "Persons" table.
+The "PersonID" column in the "Orders" table is a FOREIGN KEY in the "Orders" table.
+
+The FOREIGN KEY constraint prevents invalid data from being inserted into the foreign key column, because it has to be one of the values contained in the parent table.
+
+SQL FOREIGN KEY on CREATE TABLE
+The following SQL creates a FOREIGN KEY on the "PersonID" column when the "Orders" table is created:
+
+MySQL:
+
+CREATE TABLE Orders (
+    OrderID int NOT NULL,
+    OrderNumber int NOT NULL,
+    PersonID int,
+    PRIMARY KEY (OrderID),
+    FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
+);
+SQL Server / Oracle / MS Access:
+
+CREATE TABLE Orders (
+    OrderID int NOT NULL PRIMARY KEY,
+    OrderNumber int NOT NULL,
+    PersonID int FOREIGN KEY REFERENCES Persons(PersonID)
+);
+To allow naming of a FOREIGN KEY constraint, and for defining a FOREIGN KEY constraint on multiple columns, use the following SQL syntax:
+
+MySQL / SQL Server / Oracle / MS Access:
+
+CREATE TABLE Orders (
+    OrderID int NOT NULL,
+    OrderNumber int NOT NULL,
+    PersonID int,
+    PRIMARY KEY (OrderID),
+    CONSTRAINT FK_PersonOrder FOREIGN KEY (PersonID)
+    REFERENCES Persons(PersonID)
+);
+SQL FOREIGN KEY on ALTER TABLE
+To create a FOREIGN KEY constraint on the "PersonID" column when the "Orders" table is already created, use the following SQL:
+
+MySQL / SQL Server / Oracle / MS Access:
+
+ALTER TABLE Orders
+ADD FOREIGN KEY (PersonID) REFERENCES Persons(PersonID);
+To allow naming of a FOREIGN KEY constraint, and for defining a FOREIGN KEY constraint on multiple columns, use the following SQL syntax:
+
+MySQL / SQL Server / Oracle / MS Access:
+
+ALTER TABLE Orders
+ADD CONSTRAINT FK_PersonOrder
+FOREIGN KEY (PersonID) REFERENCES Persons(PersonID);
+DROP a FOREIGN KEY Constraint
+To drop a FOREIGN KEY constraint, use the following SQL:
+
+MySQL:
+ALTER TABLE Orders
+DROP FOREIGN KEY FK_PersonOrder;
+
+SQL Server / Oracle / MS Access:
+ALTER TABLE Orders
+DROP CONSTRAINT FK_PersonOrder;
+
+12. **SQL CHECK Constraint****
+The CHECK constraint is used to limit the value range that can be placed in a column.
+
+If you define a CHECK constraint on a column it will allow only certain values for this column.
+
+If you define a CHECK constraint on a table it can limit the values in certain columns based on values in other columns in the row.
+
+SQL CHECK on CREATE TABLE
+The following SQL creates a CHECK constraint on the "Age" column when the "Persons" table is created. The CHECK constraint ensures that the age of a person must be 18, or older:
+
+MySQL:
+
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    CHECK (Age>=18)
+);
+SQL Server / Oracle / MS Access:
+
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int CHECK (Age>=18)
+);
+To allow naming of a CHECK constraint, and for defining a CHECK constraint on multiple columns, use the following SQL syntax:
+
+MySQL / SQL Server / Oracle / MS Access:
+
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    City varchar(255),
+    CONSTRAINT CHK_Person CHECK (Age>=18 AND City='Sandnes')
+);
+
+SQL CHECK on ALTER TABLE
+
+To create a CHECK constraint on the "Age" column when the table is already created, use the following SQL:
+
+MySQL / SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+ADD CHECK (Age>=18);
+
+To allow naming of a CHECK constraint, and for defining a CHECK constraint on multiple columns, use the following SQL syntax:
+
+MySQL / SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+ADD CONSTRAINT CHK_PersonAge CHECK (Age>=18 AND City='Sandnes');
+
+DROP a CHECK Constraint
+To drop a CHECK constraint, use the following SQL:
+
+SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+DROP CONSTRAINT CHK_PersonAge;
+
+MySQL:
+ALTER TABLE Persons
+DROP CHECK CHK_PersonAge;
+
+13. **SQL DEFAULT Constraint**
+The DEFAULT constraint is used to set a default value for a column.
+The default value will be added to all new records, if no other value is specified.
+
+SQL DEFAULT on CREATE TABLE
+The following SQL sets a DEFAULT value for the "City" column when the "Persons" table is created:
+
+My SQL / SQL Server / Oracle / MS Access:
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    City varchar(255) DEFAULT 'Sandnes'
+);
+The DEFAULT constraint can also be used to insert system values, by using functions like [GETDATE()](https://www.w3schools.com/sql/func_sqlserver_getdate.asp):
+
+CREATE TABLE Orders (
+    ID int NOT NULL,
+    OrderNumber int NOT NULL,
+    OrderDate date DEFAULT GETDATE()
+);
+SQL DEFAULT on ALTER TABLE
+To create a DEFAULT constraint on the "City" column when the table is already created, use the following SQL:
+
+MySQL:
+
+ALTER TABLE Persons
+ALTER City SET DEFAULT 'Sandnes';
+SQL Server:
+
+ALTER TABLE Persons
+ADD CONSTRAINT df_City
+DEFAULT 'Sandnes' FOR City;
+
+MS Access:
+ALTER TABLE Persons
+ALTER COLUMN City SET DEFAULT 'Sandnes';
+
+Oracle:
+ALTER TABLE Persons
+MODIFY City DEFAULT 'Sandnes';
+
+DROP a DEFAULT Constraint
+To drop a DEFAULT constraint, use the following SQL:
+
+MySQL:
+ALTER TABLE Persons
+ALTER City DROP DEFAULT;
+
+SQL Server / Oracle / MS Access:
+ALTER TABLE Persons
+ALTER COLUMN City DROP DEFAULT;
+
+SQL Server:
+ALTER TABLE Persons
+ALTER COLUMN City DROP DEFAULT;
+
+14. SQL CREATE INDEX Statement
+The CREATE INDEX statement is used to create indexes in tables.
+
+Indexes are used to retrieve data from the database more quickly than otherwise. The users cannot see the indexes, they are just used to speed up searches/queries.
+
+CREATE INDEX Syntax
+Creates an index on a table. Duplicate values are allowed:
+
+CREATE INDEX index_name
+ON table_name (column1, column2, ...);
+CREATE UNIQUE INDEX Syntax
+Creates a unique index on a table. Duplicate values are not allowed:
+
+CREATE UNIQUE INDEX index_name
+ON table_name (column1, column2, ...);
+
+CREATE INDEX Example
+The SQL statement below creates an index named "idx_lastname" on the "LastName" column in the "Persons" table:
+
+CREATE INDEX idx_lastname
+ON Persons (LastName);
+If you want to create an index on a combination of columns, you can list the column names within the parentheses, separated by commas:
+
+CREATE INDEX idx_pname
+ON Persons (LastName, FirstName);
+
+DROP INDEX Statement
+The DROP INDEX statement is used to delete an index in a table.
+
+MS Access:
+DROP INDEX index_name ON table_name;
+
+SQL Server:
+DROP INDEX table_name.index_name;
+
+DB2/Oracle:
+DROP INDEX index_name;
+
+MySQL:
+ALTER TABLE table_name
+DROP INDEX index_name;
+
+15. SQL CREATE VIEW Statement
+In SQL, a view is a virtual table based on the result-set of an SQL statement.
+
+A view contains rows and columns, just like a real table. The fields in a view are fields from one or more real tables in the database.
+
+You can add SQL statements and functions to a view and present the data as if the data were coming from one single table.
+
+A view is created with the CREATE VIEW statement. 
+
+CREATE VIEW Syntax
+CREATE VIEW view_name AS
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+
+SQL CREATE VIEW Examples
+The following SQL creates a view that shows all customers from Brazil:
+CREATE VIEW [Brazil Customers] AS
+SELECT CustomerName, ContactName
+FROM Customers
+WHERE Country = 'Brazil';
+
+We can query the view above as follows:
+
+Example
+SELECT * FROM [Brazil Customers];
+
+The following SQL creates a view that selects every product in the "Products" table with a price higher than the average price:
+
+Example
+CREATE VIEW [Products Above Average Price] AS
+SELECT ProductName, Price
+FROM Products
+WHERE Price > (SELECT AVG(Price) FROM Products);
+
+We can query the view above as follows:
+
+Example
+SELECT * FROM [Products Above Average Price];
+
+SQL Updating a View
+A view can be updated with the CREATE OR REPLACE VIEW statement.
+
+SQL CREATE OR REPLACE VIEW Syntax
+CREATE OR REPLACE VIEW view_name AS
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+The following SQL adds the "City" column to the "Brazil Customers" view:
+
+Example
+CREATE OR REPLACE VIEW [Brazil Customers] AS
+SELECT CustomerName, ContactName, City
+FROM Customers
+WHERE Country = 'Brazil';
+
+SQL Dropping a View
+A view is deleted with the DROP VIEW statement.
+
+SQL DROP VIEW Syntax
+DROP VIEW view_name;
+The following SQL drops the "Brazil Customers" view:
+
+Example
+DROP VIEW [Brazil Customers];
